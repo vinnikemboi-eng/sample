@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waafi Loans — Demo Prototype</title>
+  <meta name="description" content="Loan application UI prototype. Demo only.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner">DEMO PROTOTYPE — NOT AN OFFICIAL WAAFI OR SALAAM BANK SERVICE</div>
+
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-mark">WAF</div>
+        <div><strong>Waafi</strong><small>Life Just Got Simplified!</small></div>
+      </div>
+      <div class="divider"></div>
+      <div class="bank">
+        <div class="bank-mark">S</div>
+        <div><strong>SALAAM</strong><small>SOMALI BANK</small></div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <h2>Waafi Loans</h2>
+      <button class="pill">🇩🇯 Quick Loan</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="label">LOAN AMOUNT</div>
+      <div class="hero-amount"><span>USD</span> <strong id="heroAmount">$300.00</strong></div>
+      <div class="chips">
+        <span id="heroDuration">4 months</span>
+        <span id="heroPayment">$82.50/month</span>
+        <span>Rate 2.5%/month</span>
+      </div>
+    </section>
+
+    <section class="card" id="loanCard">
+      <div class="field-title"><span>💵 Amount</span><b id="amountDisplay">$300</b></div>
+      <input id="amount" type="range" min="300" max="12000" step="100" value="300">
+      <div class="range-labels"><span>$300</span><span>$12,000</span></div>
+
+      <div class="field-title duration-title"><span>📅 Duration</span><b id="durationDisplay">4 months</b></div>
+      <input id="duration" type="range" min="1" max="24" step="1" value="4">
+      <div class="range-labels"><span>1 month</span><span>24 months</span></div>
+
+      <div class="payment-box"><span>Monthly payment</span><strong id="paymentDisplay">$82.50</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="form-grid">
+        <label>FIRST NAME<input id="firstName" placeholder="Ahmed"></label>
+        <label>NAME<input id="lastName" placeholder="Hassan"></label>
+      </div>
+      <label>🇩🇯 PHONE NUMBER
+        <div class="phone"><span>+253</span><input id="phone" inputmode="numeric" maxlength="8" placeholder="77XXXXXX"></div>
+      </label>
+    </section>
+
+    <button class="primary" id="checkBtn">Check &amp; Submit →</button>
+
+    <section class="card safe-note">
+      <strong>Secure demo</strong>
+      <p>This prototype never asks for or stores a real WAAFI PIN, OTP, password, or other authentication secret. A production version should connect verification to the provider's official secure authentication flow.</p>
+    </section>
+  </main>
+
+  <div class="modal" id="summaryModal">
+    <div class="sheet">
+      <button class="close" data-close>×</button>
+      <h2>Summary of the request</h2>
+      <div class="summary">
+        <div><span>Name</span><b id="sumName">—</b></div>
+        <div><span>Phone</span><b id="sumPhone">—</b></div>
+        <div><span>Amount</span><b id="sumAmount">—</b></div>
+        <div><span>Duration</span><b id="sumDuration">—</b></div>
+        <div><span>Total to be repaid</span><b id="sumTotal">—</b></div>
+      </div>
+      <div class="payment-box"><span>Monthly payment</span><strong id="sumPayment">—</strong></div>
+      <div class="actions">
+        <button class="secondary" data-close>To modify</button>
+        <button class="primary small" id="continueBtn">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="verifyModal">
+    <div class="sheet">
+      <button class="close" data-close>×</button>
+      <div class="verify-logo">WAF</div>
+      <h2>Verify your application</h2>
+      <p class="muted">For this demo, verification is simulated. No real PIN or OTP is requested.</p>
+      <div class="demo-code">
+        <span>Demo verification</span>
+        <strong>✓ VERIFIED</strong>
+      </div>
+      <button class="primary" id="submitDemo">Submit application →</button>
+    </div>
+  </div>
+
+  <div class="modal" id="successModal">
+    <div class="sheet success-sheet">
+      <div class="success-icon">✓</div>
+      <h2>Application successfully submitted</h2>
+      <p>Demo application received. A production implementation should now hand off to an approved secure backend/provider workflow.</p>
+      <div class="summary">
+        <div><span>Amount</span><b id="okAmount">—</b></div>
+        <div><span>Duration</span><b id="okDuration">—</b></div>
+        <div><span>Total to be repaid</span><b id="okTotal">—</b></div>
+      </div>
+      <div class="next">
+        <h3>NEXT STEPS</h3>
+        <ul>
+          <li>Your demo application has been successfully submitted.</li>
+          <li>Connect an approved backend before accepting real applications.</li>
+          <li>Do not collect customer PINs or OTPs in this frontend.</li>
+        </ul>
+      </div>
+      <button class="primary" data-close>Done ✓</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
